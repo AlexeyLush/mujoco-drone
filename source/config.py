@@ -1,0 +1,8 @@
+model_path= r"/home/alexey/Desktop/mujoco-drone-control-main/mujoco_menagerie/bitcraze_crazyflie_2/scene.xml"
+quat_sensor = "body_quat"
+gyro_sensor = "body_gyro"
+camera = "track"
+body_thrust = "body_thrust"
+mx = "x_moment"
+my = "y_moment"
+mz = "z_moment"
