@@ -1,6 +1,11 @@
 import numpy as np
+from source.config import ModelNames, PhysicsParams
+
 
 class SMCController:
+    def __init__(self, names: ModelNames, physics: PhysicsParams):
+        self._names = names
+        self._physics = physics
 
     def __get_actuators(self):
         return 0

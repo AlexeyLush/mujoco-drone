@@ -1,11 +1,16 @@
-model_path= r"/home/alexey/Desktop/mujoco-drone-control-main/mujoco_menagerie/bitcraze_crazyflie_2/scene.xml"
-quat_sensor = "body_quat"
-gyro_sensor = "body_gyro"
-camera = "track"
-body_thrust = "body_thrust"
-mx = "x_moment"
-my = "y_moment"
-mz = "z_moment"
+class ModelNames:
+    #  Path to \mujoco_menagerie\bitcraze_crazyflie_2\scene.xml
+    model_path: str = r"/home/alexey/Desktop/mujoco-drone-control-main/mujoco_menagerie/bitcraze_crazyflie_2/scene.xml"
+
+    quat_sensor: str = "body_quat"
+    gyro_sensor: str = "body_gyro"
+
+    camera: str = "track"
+
+    body_thrust: str = "body_thrust"
+    mx: str = "x_moment"
+    my: str = "y_moment"
+    mz: str = "z_moment"
 
 class PhysicsParams:
     mass: float = 0.027
