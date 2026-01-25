@@ -29,6 +29,3 @@ class SMCController:
 
 
         return {}
-
-    def wrap_to_pi(self, a: float) -> float:
-        return (a + np.pi) % (2 * np.pi) - np.pi
