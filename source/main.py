@@ -4,6 +4,7 @@ import numpy as np
 
 from source.config import ModelNames, PhysicsParams, ControlLimits
 from source.controller import SMCController
+from source.graphics import show_graphics
 from source.models import Filter, Position, SMCGains, SimLogs
 
 
@@ -38,8 +39,24 @@ def run() -> SimLogs:
                                limits, waypoints, stable_filter,
                                smc_xy, smc_z, smc_phi, smc_theta, smc_psi)
 
-    return {}
+    with mujoco.viewer.launch_passive(model, data) as viewer:
+        viewer.cam.type = mujoco.mjtCamera.mjCAMERA_FIXED
+        viewer.cam.fixedcamid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, names.camera)
+
+        while viewer.is_running():
+            log = controller.compute(data)
+            logs.append(data.time,
+                        log.get('s_x', 0), log.get('s_z', 0), log.get('s_z', 0),
+                        log.get('s_phi', 0), log.get('s_theta', 0), log.get('s_psi', 0),
+                        log.get('e_pos', (0, 0, 0))
+                        )
+
+            mujoco.mj_step(model, data)
+            viewer.sync()
+
+    return logs
 
 
 if __name__ == "__main__":
     simLogs: SimLogs = run()
+    show_graphics(simLogs)
