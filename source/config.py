@@ -1,6 +1,9 @@
+import numpy as np
+
+
 class ModelNames:
     #  Path to \mujoco_menagerie\bitcraze_crazyflie_2\scene.xml
-    model_path: str = r"/home/alexey/Desktop/mujoco-drone-control-main/mujoco_menagerie/bitcraze_crazyflie_2/scene.xml"
+    model_path: str = r""
 
     quat_sensor: str = "body_quat"
     gyro_sensor: str = "body_gyro"
@@ -23,3 +26,7 @@ class PhysicsParams:
     gx: float = -0.00001
     gy: float = -0.00001
     gz: float = -0.00001
+
+class ControlLimits:
+    max_tilt: float = float(np.deg2rad(20.0))
+    max_u_xy: float = 1.0
