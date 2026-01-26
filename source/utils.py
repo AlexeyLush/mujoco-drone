@@ -7,3 +7,10 @@ def wrap_to_pi(a: float) -> float:
 def clip_ctrl(model: mujoco.MjModel, act_id: int, u: float) -> float:
     min_v, max_v = model.actuator_ctrlrange[act_id]
     return float(np.clip(u, min_v, max_v))
+
+def sat(s: float, eps: float) -> float:
+    if s > eps:
+        return 1.0
+    if s < -eps:
+        return -1.0
+    return s / eps
