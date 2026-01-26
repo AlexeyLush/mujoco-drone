@@ -1,6 +1,45 @@
-from source.models import SimLogs
+import mujoco
+import mujoco.viewer
+import numpy as np
+
+from source.config import ModelNames, PhysicsParams, ControlLimits
+from source.controller import SMCController
+from source.models import Filter, Position, SMCGains, SimLogs
+
 
 def run() -> SimLogs:
+    names = ModelNames()
+    physics = PhysicsParams()
+    limits = ControlLimits()
+    model = mujoco.MjModel.from_xml_path(names.model_path)
+    data = mujoco.MjData(model)
     logs = SimLogs()
 
-    return logs
+    waypoints = [
+        Position((4.0, 4.0, 1.0), 0),
+        Position((4.0, -4.0, 4.0), np.pi / 4),
+        Position((-4.0, -4.0, 3.0), 0),
+        Position((-4.0, 4.0, 2.0), 0)
+    ]
+
+    stable_filter = Filter(omega=2,
+                           ksi=1,
+                           x=np.array(waypoints[0].xyz, dtype=float),
+                           dx=np.zeros(3, dtype=float)
+                           )
+
+    smc_xy = SMCGains(kp=1.2, kd=1, k=0.8, eps=0.10)
+    smc_z = SMCGains(kp=1.8, kd=1, k=1.2, eps=0.08)
+    smc_phi = SMCGains(kp=0.8, kd=1, k=0.20, eps=0.05)
+    smc_theta = SMCGains(kp=0.8, kd=1, k=0.20, eps=0.05)
+    smc_psi = SMCGains(kp=0.6, kd=1, k=0.15, eps=0.05)
+
+    controller = SMCController(model, names, physics,
+                               limits, waypoints, stable_filter,
+                               smc_xy, smc_z, smc_phi, smc_theta, smc_psi)
+
+    return {}
+
+
+if __name__ == "__main__":
+    simLogs: SimLogs = run()
