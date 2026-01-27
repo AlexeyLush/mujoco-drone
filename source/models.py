@@ -3,7 +3,7 @@ import numpy as np
 from dataclasses import dataclass, field
 from typing import List, Tuple
 
-
+@dataclass
 class Filter:
     omega: float
     ksi: float
@@ -17,17 +17,19 @@ class Filter:
 
         return self.x, self.dx, ddx
 
-
+@dataclass(frozen=True)
 class Position:
     xyz: Tuple[float, float, float]
     yaw: float
 
+@dataclass(frozen=True)
 class SMCGains:
     k: float
     eps: float
     kp: float
     kd: float
 
+@dataclass(frozen=True)
 class SimLogs:
     t: List[float] = field(default_factory=list)
 

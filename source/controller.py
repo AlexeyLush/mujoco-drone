@@ -4,8 +4,10 @@ import mujoco
 from source.config import ModelNames, PhysicsParams, ControlLimits
 from source.utils import wrap_to_pi, clip_ctrl, sat
 from source.models import Position, SMCGains, Filter
+from dataclasses import dataclass
 from typing import List
 
+@dataclass(frozen=True)
 class ModelActuators:
     thrust: int
     mx: int

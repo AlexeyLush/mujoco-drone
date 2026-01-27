@@ -1,6 +1,7 @@
 import numpy as np
+from dataclasses import dataclass
 
-
+@dataclass(frozen=True)
 class ModelNames:
     #  Path to \mujoco_menagerie\bitcraze_crazyflie_2\scene.xml
     model_path: str = r""
@@ -15,6 +16,7 @@ class ModelNames:
     my: str = "y_moment"
     mz: str = "z_moment"
 
+@dataclass(frozen=True)
 class PhysicsParams:
     mass: float = 0.027
     g: float = 9.81
@@ -27,6 +29,7 @@ class PhysicsParams:
     gy: float = -0.00001
     gz: float = -0.00001
 
+@dataclass(frozen=True)
 class ControlLimits:
     max_tilt: float = float(np.deg2rad(20.0))
     max_u_xy: float = 1.0
